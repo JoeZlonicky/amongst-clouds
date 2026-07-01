@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://ht170ve4lcyy"]
+
+[ext_resource type="Script" uid="uid://cmu34ty5702vk" path="res://content/clouds/clouds.gd" id="1_4ue7y"]
+
+[node name="Clouds" type="Node2D"]
+script = ExtResource("1_4ue7y")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

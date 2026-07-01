@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ls3acu1vk8lv"]
+
+[ext_resource type="Texture2D" uid="uid://drtreicwqx6io" path="res://content/cloud/cloud.png" id="1_nr1k5"]
+[ext_resource type="Script" uid="uid://46xjla5ild6i" path="res://content/cloud/cloud.gd" id="2_xtyfj"]
+
+[node name="Cloud" type="Sprite2D"]
+modulate = Color(1, 1, 1, 0.156863)
+texture = ExtResource("1_nr1k5")
+script = ExtResource("2_xtyfj")
+
+[node name="FreeTimer" type="Timer" parent="."]
+wait_time = 15.0
+
+[connection signal="timeout" from="FreeTimer" to="." method="_on_free_timer_timeout"]

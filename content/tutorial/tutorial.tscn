@@ -1,0 +1,133 @@
+[gd_scene load_steps=9 format=3 uid="uid://hyu40n444qfo"]
+
+[ext_resource type="Texture2D" uid="uid://bvucmbri83hhp" path="res://content/tutorial/x.png" id="1_nj8wd"]
+[ext_resource type="Script" uid="uid://dvue8crv3nng5" path="res://content/tutorial/tutorial.gd" id="1_rjqej"]
+[ext_resource type="Texture2D" uid="uid://4cba6gksygp2" path="res://content/tutorial/arrow.png" id="2_rjqej"]
+[ext_resource type="FontFile" uid="uid://c1trvy8rjvogp" path="res://common/fonts/67110b10efb84547ce5e8ef7_ABCGintoDiscordNord-Bold.woff2" id="3_fqpul"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r6l1k"]
+radius = 75.0
+
+[sub_resource type="Animation" id="Animation_dt0wu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.568627)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.568627)]
+}
+
+[sub_resource type="Animation" id="Animation_262vg"]
+resource_name = "fade_out"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.568627), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.568627), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt0wu"]
+_data = {
+&"RESET": SubResource("Animation_dt0wu"),
+&"fade_out": SubResource("Animation_262vg")
+}
+
+[node name="Tutorial" type="Area2D"]
+script = ExtResource("1_rjqej")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(6, -5)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_nj8wd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+modulate = Color(1, 1, 1, 0.568627)
+shape = SubResource("CircleShape2D_r6l1k")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.568627)
+position = Vector2(-337, -309)
+rotation = 2.35619
+texture = ExtResource("2_rjqej")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.568627)
+offset_left = -133.0
+offset_top = -509.0
+offset_right = 687.0
+offset_bottom = -264.0
+theme_override_fonts/font = ExtResource("3_fqpul")
+theme_override_font_sizes/font_size = 120
+text = "Move here 
+to start"
+horizontal_alignment = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dt0wu")
+}
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="replacing_by" from="." to="." method="_on_replacing_by"]

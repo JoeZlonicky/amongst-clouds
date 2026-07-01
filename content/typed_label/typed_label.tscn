@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6s1maabvrqmr"]
+
+[ext_resource type="FontFile" uid="uid://c1trvy8rjvogp" path="res://common/fonts/67110b10efb84547ce5e8ef7_ABCGintoDiscordNord-Bold.woff2" id="1_tev8w"]
+[ext_resource type="Script" uid="uid://b1amwvvvdaoms" path="res://content/typed_label/typed_label.gd" id="2_u53pn"]
+
+[node name="TypedLabel" type="Label"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_tev8w")
+theme_override_font_sizes/font_size = 400
+script = ExtResource("2_u53pn")

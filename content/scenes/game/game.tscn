@@ -1,0 +1,275 @@
+[gd_scene load_steps=21 format=3 uid="uid://bw08uadmhk63"]
+
+[ext_resource type="PackedScene" uid="uid://cx1nrb1348bmr" path="res://content/player/player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://l6r7dyjn4sod" path="res://content/scenes/game/game.gd" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://hyu40n444qfo" path="res://content/tutorial/tutorial.tscn" id="2_80858"]
+[ext_resource type="PackedScene" uid="uid://cnhl78aefqu8x" path="res://content/storm/storm.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://b6s1maabvrqmr" path="res://content/typed_label/typed_label.tscn" id="6_80858"]
+[ext_resource type="Texture2D" uid="uid://drtc5tvojxaa7" path="res://content/line.png" id="6_r6l1k"]
+[ext_resource type="PackedScene" uid="uid://ht170ve4lcyy" path="res://content/clouds/clouds.tscn" id="7_sr6ay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6l1k"]
+size = Vector2(2031, 155)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80858"]
+size = Vector2(2423, 1506.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjd4m"]
+size = Vector2(2425.5, 1506.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt0wu"]
+size = Vector2(4322, 182)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_262vg"]
+size = Vector2(2805, 2486)
+
+[sub_resource type="Animation" id="Animation_xjd4m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r6l1k"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_80858"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_262vg"]
+_data = {
+&"RESET": SubResource("Animation_xjd4m"),
+&"fade_in": SubResource("Animation_r6l1k"),
+&"fade_out": SubResource("Animation_80858")
+}
+
+[sub_resource type="Animation" id="Animation_dt0wu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_262vg"]
+resource_name = "game_over"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sr6ay"]
+resource_name = "game_win"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt0wu"]
+_data = {
+&"RESET": SubResource("Animation_dt0wu"),
+&"game_over": SubResource("Animation_262vg"),
+&"game_win": SubResource("Animation_sr6ay")
+}
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_e2o6t")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1005.5, -145.5)
+shape = SubResource("RectangleShape2D_r6l1k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(807.5, 643.75)
+shape = SubResource("RectangleShape2D_80858")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(3071.75, 1649)
+shape = SubResource("RectangleShape2D_xjd4m")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-290, 2093)
+shape = SubResource("RectangleShape2D_dt0wu")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-3291.5, 984)
+shape = SubResource("RectangleShape2D_262vg")
+
+[node name="Tutorial" parent="." instance=ExtResource("2_80858")]
+position = Vector2(-1195, 593)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Line2D" type="Line2D" parent="."]
+modulate = Color(1, 1, 1, 0.501961)
+texture_repeat = 2
+points = PackedVector2Array(-1893, -72, -400, -72, -400, 1393, 1863, 1393, 1863, 2007, -1893, 2007)
+closed = true
+texture = ExtResource("6_r6l1k")
+texture_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("1_80nbo")]
+position = Vector2(0, 1800)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 979)
+
+[node name="LightningStorm" parent="." instance=ExtResource("3_feb5d")]
+position = Vector2(0, -413)
+width = 1920.0
+
+[node name="TypedLabel" parent="." instance=ExtResource("6_80858")]
+custom_minimum_size = Vector2(2000, 1300)
+offset_left = -245.0
+offset_top = -12.0
+offset_right = 1755.0
+offset_bottom = 1288.0
+theme_override_font_sizes/font_size = 220
+text = "Amongst Clouds
+
+By Joe Zlonicky"
+autowrap_mode = 3
+visible_characters_behavior = 1
+time_per_character = 120.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TypedLabel"]
+libraries = {
+&"": SubResource("AnimationLibrary_262vg")
+}
+
+[node name="Clouds" parent="." instance=ExtResource("7_sr6ay")]
+position = Vector2(8, -605)
+width = 2100.0
+
+[node name="TimeBeforeStorm" type="Timer" parent="."]
+one_shot = true
+
+[node name="StormDuration" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="TimeBeforeTyping" type="Timer" parent="."]
+one_shot = true
+
+[node name="TimeBetweenTypes" type="Timer" parent="."]
+one_shot = true
+
+[node name="TimeAfterTyping" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="GameOverAnimationPlayer" type="AnimationPlayer" parent="."]
+process_mode = 3
+libraries = {
+&"": SubResource("AnimationLibrary_dt0wu")
+}
+
+[connection signal="struck" from="LightningStorm" to="." method="_on_lightning_storm_struck"]
+[connection signal="animation_finished" from="GameOverAnimationPlayer" to="." method="_on_game_over_animation_player_animation_finished"]

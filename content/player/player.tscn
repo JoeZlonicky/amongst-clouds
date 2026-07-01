@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cx1nrb1348bmr"]
+
+[ext_resource type="Script" uid="uid://doqsgy6c6rhem" path="res://content/player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://clyoyu42b10jq" path="res://content/player/player.png" id="2_g1dw6"]
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_rkbax")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_g1dw6")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(4, 4)
+polygon = PackedVector2Array(-13, -23, -9, -20, -5, -23, 0, -23, 4, -21, 9, -24, 11, -24, 15, -21, 20, -20, 22, -19, 21, -16, 18, -9, 20, -4, 20, 4, 16, 12, 21, 16, 19, 20, 16, 20, 14, 22, 12, 21, 8, 23, 5, 21, 2, 24, -3, 22, -8, 24, -11, 24, -16, 20, -21, 20, -23, 17, -23, 14, -21, 12, -21, 8, -20, 6, -21, 2, -21, -3, -19, -9, -23, -13, -22, -18)
